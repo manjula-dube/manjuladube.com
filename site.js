@@ -129,7 +129,7 @@
   }, { rootMargin: '-86% 0px 0px 0px', threshold: [0, .01, .1] });
   main.querySelectorAll('section').forEach(s => band.observe(s));
 
-  let open = 0, all = load('all');
+  let open = 0;
   const mark = i => {
     nav.style.setProperty('--i', i);
     nav.querySelectorAll('a').forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
@@ -138,14 +138,9 @@
   };
   const reveal = i => {
     open = i;
-    root.classList.toggle('all', all);
     root.classList.toggle('at-contact', stops[i].id === 'contact');
     // "until-found" keeps closed sections findable with the browser's own search.
-    sectionsAt.forEach((list, n) => list.forEach(s => all || n === i ? s.removeAttribute('hidden') : s.setAttribute('hidden', 'until-found')));
-    const after = stops[(i + 1) % stops.length], button = document.querySelector('.next');
-    button.href = `#${all ? stops[0].id : after.id}`;
-    button.children[1].textContent = all ? 'Back to the first stop' : `Next stop: ${after.label}`;
-    $('all').textContent = all ? 'Show one section at a time' : 'Show all sections';
+    sectionsAt.forEach((list, n) => list.forEach(s => n === i ? s.removeAttribute('hidden') : s.setAttribute('hidden', 'until-found')));
     mark(i);
   };
   const arrive = (i, push) => {
@@ -155,7 +150,7 @@
     scrollTo({ top: target.getBoundingClientRect().top + scrollY - nav.offsetHeight + 1 });
     target.tabIndex = -1;
     target.focus({ preventScroll: true });
-    if (!all) for (const s of sectionsAt[i]) { s.classList.remove('arrive'); void s.offsetWidth; s.classList.add('arrive'); }
+    for (const s of sectionsAt[i]) { s.classList.remove('arrive'); void s.offsetWidth; s.classList.add('arrive'); }
   };
   const visit = i => {
     [659, 523].forEach((f, n) => note(f, n * .22, .5, 'sine', .12));
@@ -170,14 +165,6 @@
   if (fromHash() > -1) { ride(open, 0); arrive(open); }
   addEventListener('popstate', () => { const i = fromHash(); if (i > -1) arrive(i); else { reveal(0); scrollTo({ top: 0 }); } });
   main.addEventListener('beforematch', e => { const i = sectionsAt.findIndex(l => l.some(s => s.contains(e.target))); if (i > -1) reveal(i); });
-  addEventListener('scroll', () => {
-    if (!all) return;
-    let i = 0;
-    stops.forEach((s, n) => { if ($(s.id).getBoundingClientRect().top < innerHeight * .4) i = n; });
-    if (scrollY + innerHeight > root.scrollHeight - 4) i = stops.length - 1;
-    if (i !== open) { open = i; mark(i); }
-  }, { passive: true });
-
   const ripple = e => {
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(art.getScreenCTM().inverse());
     for (let i = 0; i < 3; i++) {
@@ -212,7 +199,6 @@
     if (button?.id === 'sound') { muted = !muted; save('muted', muted); show(); click(); hop(); return; }
     if (button?.dataset.for) { $(button.dataset.for).click(); return; }
     if (button === pet) return say(lines[next++ % lines.length]);
-    if (button?.id === 'all') { all = !all; save('all', all); click(); arrive(stops[open].id === 'contact' && !all ? 0 : open, true); return; }
     const stop = button ? stops.findIndex(s => button.getAttribute('href') === `#${s.id}`) : -1;
     if (stop > -1 && !e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); visit(stop); return; }
     if (button) { click(); hop(); return; }
