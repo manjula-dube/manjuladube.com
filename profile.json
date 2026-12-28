@@ -44,6 +44,25 @@
       "url": "https://github.com/manjula-dube"
     }
   ],
+  "banner": {
+    "src": "images/banner.jpg",
+    "small": "images/banner-small.jpg",
+    "alt": "The Gateway of India in Mumbai and Berlin's television tower and Oberbaumbrücke, joined in one sunset view across the water",
+    "credits": [
+      {
+        "label": "Gateway of India photo by Bikashrd",
+        "url": "https://commons.wikimedia.org/wiki/File:The_Gateway_of_India_,_Mumbai.jpg"
+      },
+      {
+        "label": "Berlin photo by Sylla (CC0)",
+        "url": "https://commons.wikimedia.org/wiki/File:Berlin-SKY.jpg"
+      },
+      {
+        "label": "CC BY-SA 4.0",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+      }
+    ]
+  },
   "community": [
     {
       "name": "Geekabyte",
@@ -255,7 +274,7 @@
     "lines": [
       "Hi, I'm Bhalu! That's Hindi for bear.",
       "The bear is Berlin's symbol. My marigold garland is from Mumbai.",
-      "Click the skyline to hear the train.",
+      "Click the banner to hear the ferry horn.",
       "Want a workshop for your team? Book time with Manjula."
     ],
     "sections": {
