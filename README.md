@@ -1,0 +1,9 @@
+# manjuladube.com
+
+Everything the site says about you is in `profile.json`. Edit that file and commit; Netlify rebuilds the site.
+
+- Dates look like `2025-08`. Use `null` as the `end` of a current role.
+- List the newest role first. Links must start with `https://`.
+- To preview on your computer, run `node build.mjs` and open `dist/index.html`. There is nothing to install.
+
+After a LinkedIn change, update `profile.json` to match. LinkedIn does not offer automatic syncing for personal profiles.
