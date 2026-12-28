@@ -1,10 +1,10 @@
 {
   "name": "Manjula Dube",
-  "headline": "Engineering leader, conference organiser and international speaker",
+  "headline": "Engineering leader, AI-first product builder and international speaker",
   "location": "Berlin, Germany",
   "intro": "I help companies build engineering teams with empathy, and hold workshops that explain good practices for teams.",
   "about": [
-    "I have more than 10 years of experience in full-stack development and web accessibility. I guide engineers and senior leaders on technical vision, standards and trade-offs, so I know that strong products depend on how well teams understand their users and each other.",
+    "I have more than 10 years of experience in full-stack development, web accessibility and AI-integrated platforms. I guide engineers and senior leaders on technical vision, standards and trade-offs, so I know that strong products depend on how well teams understand their users and each other.",
     "I speak internationally on empathy-driven development. If you're growing an engineering team and want it to be inclusive by design, let's talk."
   ],
   "services": {
@@ -12,11 +12,19 @@
     "items": [
       {
         "name": "Building teams with empathy",
-        "text": "I help companies build engineering teams where empathy is part of how people hire, collaborate and ship."
+        "text": "I help companies build engineering teams where empathy is part of how people hire, collaborate and ship.",
+        "photo": {
+          "src": "images/meetup.jpg",
+          "alt": "Manjula Dube, seen from behind, speaking to a full room at a meetup"
+        }
       },
       {
         "name": "Workshops for engineering teams",
-        "text": "I hold workshops for engineering teams, explaining the practices that help teams work well together."
+        "text": "I hold workshops for engineering teams, explaining the practices that help teams work well together.",
+        "photo": {
+          "src": "images/workshop.jpg",
+          "alt": "Group photo of participants at a Geekabyte React workshop in Mumbai"
+        }
       }
     ],
     "linkLabel": "Talk to me about your team",
@@ -64,6 +72,54 @@
       "text": ""
     }
   ],
+  "talks": {
+    "title": "Talks",
+    "photo": {
+      "src": "images/stage.jpg",
+      "alt": "Manjula Dube speaking on stage in front of a blue wall with the React logo"
+    },
+    "items": [
+      {
+        "name": "Empathy Driven Development",
+        "event": "React Day Berlin 2023",
+        "url": "https://gitnation.com/contents/empathy-driven-development"
+      },
+      {
+        "name": "Building web apps for everyone: a11y with React",
+        "url": "https://www.youtube.com/watch?v=2XwSQg81zU8"
+      },
+      {
+        "name": "React Advanced Patterns",
+        "url": "https://www.youtube.com/watch?v=lvndTUDNspw"
+      },
+      {
+        "name": "React Hooks: A Hype Driven Development in React",
+        "event": "ReactJS Girls Conference",
+        "url": "https://www.youtube.com/watch?v=qX5zj037iVU"
+      },
+      {
+        "name": "Starter Kit: GraphQL Boilerplates",
+        "event": "React Alicante and React Day Berlin",
+        "url": "https://www.youtube.com/watch?v=ihIn9aPM3zk"
+      },
+      {
+        "name": "Importance of testing and the right way to test React components",
+        "url": "https://www.youtube.com/watch?v=SqIkOIjrbI4"
+      },
+      {
+        "name": "Jest and Enzyme Complement Each Other",
+        "url": "https://www.youtube.com/watch?v=X77LnVnfbJk"
+      },
+      {
+        "name": "Rethinking With React 16",
+        "url": "https://www.youtube.com/watch?v=0DMDkDsCaek"
+      },
+      {
+        "name": "Migrating from PHP legacy code to React",
+        "url": "https://www.youtube.com/watch?v=0JkkDCchGHU"
+      }
+    ]
+  },
   "experience": [
     {
       "company": "Geekabyte",
@@ -71,7 +127,10 @@
       "start": "2025-08",
       "end": null,
       "place": "Berlin, Germany",
-      "points": []
+      "points": [
+        "Lead client projects, architect AI-powered solutions and drive technical strategy.",
+        "Mentor teams on adopting AI tools and modern practices, and run AI-Prompt, a community event for engineers and AI practitioners."
+      ]
     },
     {
       "company": "Geekabyte",
@@ -91,7 +150,7 @@
         "Joined as one of the first senior engineers in Berlin and was promoted to Delivery Manager within two years.",
         "Played a pivotal role in the authentication flow for Vanguard's Investment Platform in Germany.",
         "Directed engineering teams, advised top management and product owners, and helped define the technical vision across the product family.",
-        "Built a capability roadmap to support the future of the products."
+        "Introduced observability-first practices and automated deployment pipelines, reducing deployment risk by 40%."
       ]
     },
     {
@@ -111,7 +170,7 @@
       "end": "2020-11",
       "place": "Berlin, Germany",
       "points": [
-        "Built Space Rules and Smart Rules for the N26 web app single-handedly, and worked on Shared Spaces and account switching.",
+        "Built Space Rules and Smart Rules for the N26 web app single-handedly, and led development of Stripe top-up features.",
         "Built Jarfish, a friendly interface for the internal tool Jarvis, used by everyone in the company.",
         "Added Brotli compression, upgraded Apollo Server and improved the accessibility of the web app.",
         "Mentored a QA colleague through a move into web development."
@@ -135,7 +194,7 @@
       "end": "2016-09",
       "place": "Mumbai, India",
       "points": [
-        "Developed the full website in Backbone.js and optimised how fast the home page loads."
+        "Rebuilt the website in Backbone.js and raised its PageSpeed score to 86, built admin dashboards and mentored juniors."
       ]
     },
     {
@@ -150,11 +209,13 @@
     }
   ],
   "skills": [
-    "JavaScript",
-    "CSS",
-    "HTML",
-    "Web accessibility",
-    "Full-stack development"
+    "Engineering management",
+    "Building empathetic teams",
+    "Agile delivery and stakeholder management",
+    "LLM integration, RAG and agentic systems",
+    "Prompt engineering",
+    "AI observability and MLOps",
+    "JavaScript, React and web accessibility"
   ],
   "certifications": [
     "ICAgile Certified Professional, Agile Project and Delivery Management",
@@ -173,5 +234,9 @@
     "English (native or bilingual)",
     "Hindi",
     "Marathi (elementary)"
-  ]
+  ],
+  "photo": {
+    "src": "images/portrait.jpg",
+    "alt": "Portrait of Manjula Dube smiling, wearing a dark olive blazer over a white top"
+  }
 }

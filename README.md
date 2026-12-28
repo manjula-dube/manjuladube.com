@@ -7,3 +7,5 @@ Everything the site says about you is in `profile.json`. Edit that file and comm
 - To preview on your computer, run `node build.mjs` and open `dist/index.html`. There is nothing to install.
 
 After a LinkedIn change, update `profile.json` to match. LinkedIn does not offer automatic syncing for personal profiles.
+
+Photos are in `images/`. To swap one, replace the file or change its `src` and `alt` in `profile.json`.
