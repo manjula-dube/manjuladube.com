@@ -63,6 +63,38 @@
       }
     ]
   },
+  "stops": [
+    {
+      "id": "about",
+      "label": "About",
+      "teaser": "Meet Manjula"
+    },
+    {
+      "id": "teams",
+      "label": "For teams",
+      "teaser": "Workshops for engineering teams"
+    },
+    {
+      "id": "community",
+      "label": "Community",
+      "teaser": "Meetups and conferences"
+    },
+    {
+      "id": "talks",
+      "label": "Talks",
+      "teaser": "React, accessibility and empathy"
+    },
+    {
+      "id": "experience",
+      "label": "Experience",
+      "teaser": "From Mumbai to Berlin"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "teaser": "Book time with Manjula"
+    }
+  ],
   "community": [
     {
       "name": "Geekabyte",
@@ -372,20 +404,18 @@
     "lines": [
       "Hi, I'm Mira! Welcome to Manjula's website.",
       "The marigolds in my hair are from Mumbai. The train is from Berlin.",
-      "Try the banner. Tap the train, the water, the sky or a landmark.",
+      "Pick a stop on the train line, and the train takes you there.",
       "Want a workshop for your team? Book time with Manjula."
     ],
     "sections": {
       "about": "Meet Manjula!",
       "teams": "Happy teams start with empathy.",
-      "community": "So many communities! Click the cards.",
+      "community": "So many communities! Follow the links.",
       "talks": "Grab some popcorn. These talks have videos.",
       "experience": "From Mumbai to Berlin, one job at a time.",
       "contact": "Say hello! Manjula would love to hear from you."
     },
     "spots": {
-      "mumbai": "Next stop, Mumbai! The Gateway of India is right on the waterfront.",
-      "berlin": "Next stop, Berlin! Look for the television tower.",
       "gateway": "That's the Gateway of India, in Mumbai.",
       "tower": "That's Berlin's television tower. It's 368 metres tall.",
       "bridge": "That's the Oberbaumbrücke in Berlin. Real underground trains cross it."

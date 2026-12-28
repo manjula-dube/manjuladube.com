@@ -10,5 +10,5 @@
 <path data-spot="tower" d="M1770 170h115v740h-115z" fill="#0000"/>
 <circle class="beacon" cx="1827" cy="498" r="95" fill="url(#shine)"/>
 <path data-spot="water" d="M0 985h2356v185H0z" fill="#0000"/>
-<g clip-path="url(#track)"><g class="train" data-spot="train"><use class="car" href="#carriage" transform="translate(1810 886)"/><use class="car" href="#carriage" transform="translate(1716 886)"/><use class="car" href="#carriage" transform="translate(1622 886)"/><use class="car" href="#carriage" transform="translate(1528 886)"/><circle class="lamp" r="26" cx="1857" cy="872" fill="url(#shine)"/></g></g>
+<g clip-path="url(#track)"><g class="train" data-spot="train"><use class="car" href="#carriage" transform="translate(1810 886)"/><use class="car" href="#carriage" transform="translate(1716 886)"/><use class="car" href="#carriage" transform="translate(1622 886)"/><circle class="lamp" r="26" cx="1857" cy="872" fill="url(#shine)"/></g></g>
 </svg>
