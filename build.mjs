@@ -1,5 +1,5 @@
 // Builds dist/index.html from profile.json. Run: node build.mjs
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync } from 'node:fs';
 
 const read = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const p = JSON.parse(read('profile.json'));
@@ -23,7 +23,7 @@ const jobs = p.experience.map(j => `<li>
 const community = p.community.map(c => `<li><h3>${c.url ? link({ label: c.name, url: c.url }) : esc(c.name)}</h3>
 <p class="role">${esc(c.role)}</p>${c.text ? `<p>${esc(c.text)}</p>` : ''}</li>`).join('\n');
 
-const art = [read('team.svg'), read('workshop.svg')];
+const photo = (f, cls) => f ? `<div class="photo ${cls}"><img src="${esc(f.src)}" alt="${esc(f.alt)}" loading="lazy"></div>` : '';
 
 const html = `<!DOCTYPE html>
 <html lang="en">
@@ -41,7 +41,7 @@ ${read('styles.css')}</style>
 <div class="progress" aria-hidden="true"></div>
 <header>
 <div class="wrap">
-<nav aria-label="Main"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="motion" type="button">Pause motion</button></nav>
+<nav aria-label="Main"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="motion" type="button">Pause motion</button></nav>
 <div class="hero">
 <div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.headline)}</p></div>
 <div><p>${esc(p.intro)}</p><div class="links">${p.links.map(link).join('')}</div></div>
@@ -49,13 +49,16 @@ ${read('styles.css')}</style>
 </div>
 ${read('scene.svg')}</header>
 <main id="main">
-<section id="about"><div class="wrap about"><h2>About me</h2><div>${p.about.map(t => `<p>${esc(t)}</p>`).join('')}</div></div></section>
+<section id="about"><div class="wrap about">${photo(p.photo, 'portrait')}<div><h2>About me</h2>${p.about.map(t => `<p>${esc(t)}</p>`).join('')}</div></div></section>
 <section id="teams"><div class="wrap"><h2>${esc(p.services.title)}</h2><div class="offers">
-${p.services.items.map((s, i) => `<div>${art[i] ?? ''}<h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></div>`).join('\n')}
+${p.services.items.map(s => `<div>${photo(s.photo, 'wide')}<h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></div>`).join('\n')}
 </div><div class="links">${link({ label: p.services.linkLabel, url: p.services.url })}</div></div></section>
 <section id="community" class="community"><div class="wrap"><h2>Communities and conferences</h2><ul>
 ${community}
 </ul></div></section>
+<section id="talks"><div class="wrap talks"><div>${photo(p.talks.photo, 'stage')}</div><div><h2>${esc(p.talks.title)}</h2><ul>
+${p.talks.items.map(t => `<li>${t.url ? link({ label: t.name, url: t.url }) : `<strong>${esc(t.name)}</strong>`}${t.event ? `<span class="soft">${esc(t.event)}</span>` : ''}</li>`).join('\n')}
+</ul></div></div></section>
 <section id="experience"><div class="wrap"><h2>Experience</h2><ol class="jobs">
 ${jobs}
 </ol></div></section>
@@ -84,5 +87,6 @@ ${jobs}
 `;
 
 mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
+cpSync(new URL('images/', import.meta.url), new URL('dist/images/', import.meta.url), { recursive: true });
 writeFileSync(new URL('dist/index.html', import.meta.url), html);
 console.log('Built dist/index.html');

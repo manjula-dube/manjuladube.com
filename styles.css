@@ -38,6 +38,7 @@ nav a:hover{text-decoration:underline}
 .scene{display:block;width:100%;height:clamp(200px,33vw,440px)}
 section{padding-block:clamp(48px,7vw,88px)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 56px}
+.about{align-items:center}.about h2{margin-bottom:20px}
 .about p{font-size:19px;max-width:62ch}
 .about p+p{margin-top:16px}
 .jobs{list-style:none;padding:0;margin-top:36px;position:relative}
@@ -64,7 +65,18 @@ section{padding-block:clamp(48px,7vw,88px)}
 .community .role{font-weight:700;margin-block:4px 8px}
 #teams{background:var(--band)}
 #teams .links{--sky:var(--band);--on:var(--ink)}
-.art{display:block;width:100%;margin-bottom:22px}
+.photo{overflow:hidden;border-radius:28px;background:var(--line)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.photo:hover img{transform:scale(1.05)}
+.portrait{width:min(100%,340px);aspect-ratio:1;border-radius:50% 50% 28px 28px;box-shadow:14px 14px 0 var(--marigold)}
+.wide{aspect-ratio:16/9;margin-bottom:22px}
+.stage{aspect-ratio:4/5}
+.stage img{object-position:44% 50%}
+.talks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px 56px;align-items:center}
+.talks ul{list-style:none;padding:0;margin-top:20px}
+.talks li{padding-block:12px;border-top:1px solid var(--line)}
+.talks li a{font-weight:700}
+.talks li span{display:block}
 .progress{position:fixed;z-index:3;inset:0 0 auto;height:5px;background:var(--heart);transform:scaleX(0);transform-origin:left}
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px;margin-block:28px 32px}
 .offers h3{font-size:26px;font-weight:800}
@@ -75,14 +87,11 @@ section{padding-block:clamp(48px,7vw,88px)}
 footer{background:var(--marigold);color:var(--night);--on:var(--night);--sky:var(--marigold);padding-block:clamp(40px,6vw,72px)}
 footer a{color:inherit}
 #motion{margin-left:auto;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-@media(max-width:720px){.scene{height:auto;margin-top:16px}.hero,.about,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}}
+@media(max-width:720px){.scene{height:auto;margin-top:16px}.hero,.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
 
 /* Motion. It only moves things, never hides them, and it stops for the pause button and for reduced-motion settings. */
 .train{transform:translateX(470px)}
-.glint,.heart,.arm{transform-box:fill-box;transform-origin:center}
-.arm{transform-origin:0 100%}
-.note{transform:translate(92px,0)}
-.tick{stroke-dasharray:1}
+.glint{transform-box:fill-box;transform-origin:center}
 @keyframes rise{from{transform:translateY(150px)}}
 @keyframes up{from{transform:translateY(28px)}}
 @keyframes ride{from{transform:translateX(40px)}to{transform:translateX(1030px)}}
@@ -90,12 +99,6 @@ footer a{color:inherit}
 @keyframes drift{to{transform:translateX(46px)}}
 @keyframes shimmer{to{transform:scaleX(.55)}}
 @keyframes wave{to{transform:translateX(-120px)}}
-@keyframes bob{to{transform:translateY(-7px)}}
-@keyframes beat{0%,60%,100%{transform:none}20%{transform:scale(1.18)}40%{transform:scale(1.04)}50%{transform:scale(1.14)}}
-@keyframes link{to{stroke-dashoffset:-15}}
-@keyframes note{0%,12%{transform:none}40%,88%{transform:translate(92px,0)}100%{transform:none}}
-@keyframes tick{0%,42%{stroke-dashoffset:1}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
-@keyframes point{to{transform:rotate(-14deg)}}
 @keyframes progress{to{transform:scaleX(1)}}
 @keyframes blink{50%{opacity:.15}}
 @keyframes flap{to{transform:translateY(-12px)}}
@@ -111,19 +114,12 @@ footer a{color:inherit}
 .glint:nth-of-type(even){animation-delay:-1.2s}
 .wave{animation:wave 7s linear infinite}
 .wave.back{animation-duration:11s;animation-direction:reverse}
-.bob{animation:bob 2.6s ease-in-out infinite alternate}
-.bob:nth-of-type(odd){animation-delay:-1.3s}
-.heart{animation:beat 1.6s ease-in-out infinite}
-.link{animation:link 1.6s linear infinite}
-.note{animation:note 6s cubic-bezier(.6,0,.3,1) infinite}
-.tick{animation:tick 6s ease-out infinite}
-.arm{animation:point 3s ease-in-out infinite alternate}
 .beacon{animation:blink 2.4s ease-in-out infinite}
 .birds{animation:flap 3s ease-in-out infinite alternate}
 @supports(animation-timeline:view()){
 .progress{animation:progress linear both;animation-timeline:scroll()}
 .jobs::after{animation:grow linear both;animation-timeline:view();animation-range:entry 20% exit 0%}
-.community li,.offers>div{animation:pop ease-out both;animation-timeline:view();animation-range:entry 0% entry 90%}
+.community li,.offers>div,.portrait,.stage{animation:pop ease-out both;animation-timeline:view();animation-range:entry 0% entry 90%}
 }
 .still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#motion{display:none}}
