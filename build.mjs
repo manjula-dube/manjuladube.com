@@ -29,9 +29,20 @@ const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>${esc(p.name)}</title>
+<title>${esc(p.site.title)}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="${esc(p.headline)}. ${esc(p.intro)}">
+<link rel="canonical" href="${url(p.site.url)}">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2b1758">
+<meta property="og:type" content="website">
+<meta property="og:url" content="${url(p.site.url)}">
+<meta property="og:title" content="${esc(p.site.title)}">
+<meta property="og:description" content="${esc(p.intro)}">
+<meta property="og:image" content="${url(new URL(p.banner.small, p.site.url).href)}">
+<meta property="og:image:alt" content="${esc(p.banner.alt)}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap">
 <style>
 ${read('styles.css')}</style>
@@ -70,7 +81,7 @@ ${jobs}
 </div></div></section>
 <div class="onward"><a class="next" href="#teams"><svg viewBox="-47 -40 94 41" aria-hidden="true"><use href="#carriage"/></svg><span></span></a><button id="all" type="button"></button></div>
 </main>
-<footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div><p class="credit">Banner made from ${link(p.banner.credits[0])} and ${link(p.banner.credits[1])}. The combined image is licensed under ${link(p.banner.credits[2])}.</p></div></footer>
+<footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div><p class="prefs"><button type="button" data-for="motion"></button><button type="button" data-for="sound"></button></p><p class="credit">Banner made from ${link(p.banner.credits[0])} and ${link(p.banner.credits[1])}. The combined image is licensed under ${link(p.banner.credits[2])}.</p></div></footer>
 <div class="pet"><p id="bubble" role="status" hidden></p>
 <button id="mascot" type="button" aria-label="Talk to ${esc(p.mascot.name)}, the mascot" data-lines="${esc(JSON.stringify(p.mascot.lines))}" data-spots="${esc(JSON.stringify(p.mascot.spots))}" data-sections="${esc(JSON.stringify(p.mascot.sections))}">${read('mascot.svg')}</button></div>
 <script>
@@ -81,6 +92,6 @@ ${read('site.js')}</script>
 
 mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
 cpSync(new URL('images/', import.meta.url), new URL('dist/images/', import.meta.url), { recursive: true });
-cpSync(new URL('sw.js', import.meta.url), new URL('dist/sw.js', import.meta.url));
+for (const f of ['sw.js', 'favicon.svg']) cpSync(new URL(f, import.meta.url), new URL(`dist/${f}`, import.meta.url));
 writeFileSync(new URL('dist/index.html', import.meta.url), html);
 console.log('Built dist/index.html');

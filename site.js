@@ -7,7 +7,7 @@
 
   // Buttons for motion and sound. Each choice is remembered in the visitor's browser.
   let still = load('still'), muted = load('muted');
-  const label = (id, icon, words) => { $(id).children[0].textContent = icon; $(id).children[1].textContent = words; };
+  const label = (id, icon, words) => { $(id).children[0].textContent = icon; $(id).children[1].textContent = words; document.querySelector(`[data-for=${id}]`).textContent = words; };
   const show = () => {
     root.classList.toggle('still', still);
     label('motion', still ? '►' : '❚❚', still ? 'Play motion' : 'Pause motion');
@@ -121,6 +121,14 @@
   requestAnimationFrame(run);
   new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; }).observe(art);
 
+  // On smaller screens the mascot steps aside while a section is behind her, so she never covers text.
+  const behind = new Set();
+  const band = new IntersectionObserver(list => {
+    for (const e of list) e.isIntersecting && e.intersectionRect.height > 0 ? behind.add(e.target) : behind.delete(e.target);
+    root.classList.toggle('reading', behind.size > 0);
+  }, { rootMargin: '-86% 0px 0px 0px', threshold: [0, .01, .1] });
+  main.querySelectorAll('section').forEach(s => band.observe(s));
+
   let open = 0, all = load('all');
   const mark = i => {
     nav.style.setProperty('--i', i);
@@ -153,7 +161,7 @@
     [659, 523].forEach((f, n) => note(f, n * .22, .5, 'sine', .12));
     mark(i);
     const line = sections[stops[i].id];
-    ride(i, .5 + .12 * Math.abs(i - halt), () => { arrive(i, true); if (line) say(line, 4); });
+    ride(i, .5 + .12 * Math.abs(i - halt), () => { arrive(i, true); if (line && matchMedia('(min-width:1301px)').matches) say(line, 4); else hush(); });
   };
   const fromHash = () => stops.findIndex(s => `#${s.id}` === location.hash);
   history.scrollRestoration = 'manual';
@@ -202,6 +210,7 @@
     const button = e.target.closest('a,button');
     if (button?.id === 'motion') { still = !still; save('still', still); show(); click(); return; }
     if (button?.id === 'sound') { muted = !muted; save('muted', muted); show(); click(); hop(); return; }
+    if (button?.dataset.for) { $(button.dataset.for).click(); return; }
     if (button === pet) return say(lines[next++ % lines.length]);
     if (button?.id === 'all') { all = !all; save('all', all); click(); arrive(stops[open].id === 'contact' && !all ? 0 : open, true); return; }
     const stop = button ? stops.findIndex(s => button.getAttribute('href') === `#${s.id}`) : -1;
