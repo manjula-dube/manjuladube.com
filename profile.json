@@ -1,0 +1,177 @@
+{
+  "name": "Manjula Dube",
+  "headline": "Engineering leader, conference organiser and international speaker",
+  "location": "Berlin, Germany",
+  "intro": "I help companies build engineering teams with empathy, and hold workshops that explain good practices for teams.",
+  "about": [
+    "I have more than 10 years of experience in full-stack development and web accessibility. I guide engineers and senior leaders on technical vision, standards and trade-offs, so I know that strong products depend on how well teams understand their users and each other.",
+    "I speak internationally on empathy-driven development. If you're growing an engineering team and want it to be inclusive by design, let's talk."
+  ],
+  "services": {
+    "title": "How I help teams",
+    "items": [
+      {
+        "name": "Building teams with empathy",
+        "text": "I help companies build engineering teams where empathy is part of how people hire, collaborate and ship."
+      },
+      {
+        "name": "Workshops for engineering teams",
+        "text": "I hold workshops for engineering teams, explaining the practices that help teams work well together."
+      }
+    ],
+    "linkLabel": "Talk to me about your team",
+    "url": "https://topmate.io/manjula_dube"
+  },
+  "links": [
+    {
+      "label": "Book time with me",
+      "url": "https://topmate.io/manjula_dube"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/manjula-dube-9b5b3550"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/manjula-dube"
+    }
+  ],
+  "community": [
+    {
+      "name": "Geekabyte",
+      "role": "Co-Founder",
+      "text": "Runs web development workshops and organises conferences."
+    },
+    {
+      "name": "Mumbai Women Coders",
+      "role": "Founding member and organiser since 2017",
+      "text": "A coding community and meetup in Maharashtra, India.",
+      "url": "https://www.meetup.com/mumbai-women-coders/"
+    },
+    {
+      "name": "React India",
+      "role": "Organiser",
+      "text": "A conference organised through Geekabyte."
+    },
+    {
+      "name": "JSConf India",
+      "role": "Organiser",
+      "text": "A conference organised through Geekabyte."
+    },
+    {
+      "name": "AIE India",
+      "role": "Organiser",
+      "text": ""
+    }
+  ],
+  "experience": [
+    {
+      "company": "Geekabyte",
+      "role": "Lead Delivery Manager",
+      "start": "2025-08",
+      "end": null,
+      "place": "Berlin, Germany",
+      "points": []
+    },
+    {
+      "company": "Geekabyte",
+      "role": "Co-Founder",
+      "start": "2018-09",
+      "end": null,
+      "place": "",
+      "points": []
+    },
+    {
+      "company": "Vanguard UK & Europe",
+      "role": "IT Delivery Lead",
+      "start": "2022-01",
+      "end": "2024-11",
+      "place": "Berlin, Germany",
+      "points": [
+        "Joined as one of the first senior engineers in Berlin and was promoted to Delivery Manager within two years.",
+        "Played a pivotal role in the authentication flow for Vanguard's Investment Platform in Germany.",
+        "Directed engineering teams, advised top management and product owners, and helped define the technical vision across the product family.",
+        "Built a capability roadmap to support the future of the products."
+      ]
+    },
+    {
+      "company": "Vanguard UK & Europe",
+      "role": "Senior Software Engineer",
+      "start": "2020-12",
+      "end": "2022-07",
+      "place": "Europe",
+      "points": [
+        "One of the first engineers on the team. Set technical direction and established best practices."
+      ]
+    },
+    {
+      "company": "N26",
+      "role": "Senior Web Engineer",
+      "start": "2018-05",
+      "end": "2020-11",
+      "place": "Berlin, Germany",
+      "points": [
+        "Built Space Rules and Smart Rules for the N26 web app single-handedly, and worked on Shared Spaces and account switching.",
+        "Built Jarfish, a friendly interface for the internal tool Jarvis, used by everyone in the company.",
+        "Added Brotli compression, upgraded Apollo Server and improved the accessibility of the web app.",
+        "Mentored a QA colleague through a move into web development."
+      ]
+    },
+    {
+      "company": "BookMyShow",
+      "role": "Senior Frontend Developer",
+      "start": "2016-09",
+      "end": "2018-09",
+      "place": "Mumbai, India",
+      "points": [
+        "Helped rebuild the mobile website of India's largest online ticketing portal, from PHP to a React progressive web app.",
+        "Worked on payment security, performance and developer tooling."
+      ]
+    },
+    {
+      "company": "CredR",
+      "role": "Software Engineer",
+      "start": "2015-01",
+      "end": "2016-09",
+      "place": "Mumbai, India",
+      "points": [
+        "Developed the full website in Backbone.js and optimised how fast the home page loads."
+      ]
+    },
+    {
+      "company": "Contentserv",
+      "role": "Software Engineer",
+      "start": "2012-08",
+      "end": "2014-11",
+      "place": "Germany",
+      "points": [
+        "Worked in PHP, JavaScript, HTML5 and CSS3, including templates, PDF generation, and load and automation testing."
+      ]
+    }
+  ],
+  "skills": [
+    "JavaScript",
+    "CSS",
+    "HTML",
+    "Web accessibility",
+    "Full-stack development"
+  ],
+  "certifications": [
+    "ICAgile Certified Professional, Agile Project and Delivery Management",
+    "Human Leadership",
+    "AngularJS",
+    "C, C++ and Data Structures"
+  ],
+  "education": [
+    {
+      "school": "Thakur College of Science & Commerce",
+      "degree": "Bachelor of Science",
+      "years": "2009 to 2013"
+    }
+  ],
+  "languages": [
+    "English (native or bilingual)",
+    "Hindi",
+    "Marathi (elementary)"
+  ]
+}

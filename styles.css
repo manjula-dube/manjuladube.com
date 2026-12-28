@@ -1,0 +1,129 @@
+/* Brand colours: change them here. Each light-dark() pair is light mode, then dark mode. */
+:root{color-scheme:light dark;
+--sky:light-dark(#ffb4ae,#1a1145);--glow:light-dark(#ffe0a6,#8a3a7c);--on:light-dark(#2b1758,#fff0de);
+--shape:light-dark(#3a2374,#0d0729);--far:light-dark(#f794a0,#46246f);--sun:light-dark(#fffaea,#ffd08a);
+--water:light-dark(#4a3bb0,#31267f);--bg:light-dark(#fffbf7,#120b30);--ink:light-dark(#2b1758,#f3edff);
+--soft:light-dark(#66558c,#bfb1e6);--line:light-dark(#e6dcf2,#3a2d6b);--link:light-dark(#a8325f,#ffd08a);
+--band:light-dark(#e6dcff,#241a5a);--art:light-dark(#fffbf7,#cfc0fa);
+--marigold:#ffd08a;--pink:#ffb0bb;--aqua:#a9e8d8;--lilac:#d3c5ff;--coral:#ffbf9e;--heart:#ec5f7f;--night:#2b1758}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+a{color:var(--link);text-underline-offset:.2em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p,ul{margin:0}
+h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,88px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:21px;line-height:1.25}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(20px,4vw)}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:#fff;color:#271030;padding:10px;z-index:2}
+header{background:linear-gradient(var(--sky) 35%,var(--glow) 92%);overflow:clip;color:var(--on)}
+header a{color:inherit}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:12px}
+nav a{padding-block:10px;font-weight:600;text-decoration:none}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end;padding-block:clamp(24px,5vw,56px) 24px}
+.hero p{font-size:20px;line-height:1.45;max-width:36em}
+.hero .lead{font-weight:600;margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:2px solid var(--on);border-radius:99px;font-weight:700;text-decoration:none}
+.links a:first-child{background:var(--on);color:var(--sky)}
+.links a{transition:transform .2s,box-shadow .2s}
+.links a:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--heart)}
+.links a:active{transform:none;box-shadow:none}
+.scene{display:block;width:100%;height:clamp(200px,33vw,440px)}
+section{padding-block:clamp(48px,7vw,88px)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 56px}
+.about p{font-size:19px;max-width:62ch}
+.about p+p{margin-top:16px}
+.jobs{list-style:none;padding:0;margin-top:36px;position:relative}
+.jobs::before,.jobs::after{content:"";position:absolute;left:8px;top:12px;bottom:12px;width:4px;border-radius:4px;background:var(--line)}
+.jobs::after{background:linear-gradient(var(--pink),var(--marigold),var(--aqua),var(--lilac));transform-origin:top}
+.jobs>li{--c:var(--pink);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:8px 48px;padding:0 0 40px 48px}
+.jobs>li:last-child{padding-bottom:0}
+.jobs>li::before{content:"";position:absolute;z-index:1;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--c);border:4px solid var(--ink)}
+.jobs>li:nth-child(4n+2){--c:var(--marigold)}.jobs>li:nth-child(4n+3){--c:var(--aqua)}.jobs>li:nth-child(4n){--c:var(--lilac)}
+.when,.soft{color:var(--soft)}
+.when{font-weight:600}
+.jobs ul{padding-left:20px;margin-top:10px;max-width:64ch}
+.jobs ul li+li{margin-top:6px}
+.community{background:var(--water);color:#fff}
+.community ul{list-style:none;padding:0;margin-top:32px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.community li{grid-column:span 2;background:var(--c);color:var(--night);padding:26px;border-radius:26px;min-height:190px;transition:rotate .25s,scale .25s}
+.community li:nth-child(1){--c:var(--marigold);grid-column:span 3}
+.community li:nth-child(2){--c:var(--pink);grid-column:span 3}
+.community li:nth-child(3){--c:var(--aqua)}.community li:nth-child(4){--c:var(--lilac)}.community li:nth-child(n+5){--c:var(--coral)}
+.community li:hover{rotate:-1.5deg;scale:1.02}
+.community li:nth-child(even):hover{rotate:1.5deg}
+.community a{color:inherit}
+.community h3{font-size:28px;font-weight:800}
+.community .role{font-weight:700;margin-block:4px 8px}
+#teams{background:var(--band)}
+#teams .links{--sky:var(--band);--on:var(--ink)}
+.art{display:block;width:100%;margin-bottom:22px}
+.progress{position:fixed;z-index:3;inset:0 0 auto;height:5px;background:var(--heart);transform:scaleX(0);transform-origin:left}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 56px;margin-block:28px 32px}
+.offers h3{font-size:26px;font-weight:800}
+.offers p{margin-top:8px;font-size:19px;max-width:46ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:32px 48px}
+.facts ul{list-style:none;padding:0;margin-top:10px}
+.facts li+li{margin-top:6px}
+footer{background:var(--marigold);color:var(--night);--on:var(--night);--sky:var(--marigold);padding-block:clamp(40px,6vw,72px)}
+footer a{color:inherit}
+#motion{margin-left:auto;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+@media(max-width:720px){.scene{height:auto;margin-top:16px}.hero,.about,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}}
+
+/* Motion. It only moves things, never hides them, and it stops for the pause button and for reduced-motion settings. */
+.train{transform:translateX(470px)}
+.glint,.heart,.arm{transform-box:fill-box;transform-origin:center}
+.arm{transform-origin:0 100%}
+.note{transform:translate(92px,0)}
+.tick{stroke-dasharray:1}
+@keyframes rise{from{transform:translateY(150px)}}
+@keyframes up{from{transform:translateY(28px)}}
+@keyframes ride{from{transform:translateX(40px)}to{transform:translateX(1030px)}}
+@keyframes sail{from{transform:translateX(-140px)}to{transform:translateX(1260px)}}
+@keyframes drift{to{transform:translateX(46px)}}
+@keyframes shimmer{to{transform:scaleX(.55)}}
+@keyframes wave{to{transform:translateX(-120px)}}
+@keyframes bob{to{transform:translateY(-7px)}}
+@keyframes beat{0%,60%,100%{transform:none}20%{transform:scale(1.18)}40%{transform:scale(1.04)}50%{transform:scale(1.14)}}
+@keyframes link{to{stroke-dashoffset:-15}}
+@keyframes note{0%,12%{transform:none}40%,88%{transform:translate(92px,0)}100%{transform:none}}
+@keyframes tick{0%,42%{stroke-dashoffset:1}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}
+@keyframes point{to{transform:rotate(-14deg)}}
+@keyframes progress{to{transform:scaleX(1)}}
+@keyframes blink{50%{opacity:.15}}
+@keyframes flap{to{transform:translateY(-12px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes pop{from{transform:translateY(50px) rotate(2deg)}}
+.sunrise{animation:rise 2.2s cubic-bezier(.2,.8,.2,1)}
+.hero>div{animation:up .9s cubic-bezier(.2,.8,.2,1)}
+.train{animation:ride 13s linear infinite}
+.boat{animation:sail 48s linear -20s infinite}
+.cloud{animation:drift 9s ease-in-out infinite alternate}
+.cloud+.cloud{animation-duration:13s;animation-direction:alternate-reverse}
+.glint{animation:shimmer 2.4s ease-in-out infinite alternate}
+.glint:nth-of-type(even){animation-delay:-1.2s}
+.wave{animation:wave 7s linear infinite}
+.wave.back{animation-duration:11s;animation-direction:reverse}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+.bob:nth-of-type(odd){animation-delay:-1.3s}
+.heart{animation:beat 1.6s ease-in-out infinite}
+.link{animation:link 1.6s linear infinite}
+.note{animation:note 6s cubic-bezier(.6,0,.3,1) infinite}
+.tick{animation:tick 6s ease-out infinite}
+.arm{animation:point 3s ease-in-out infinite alternate}
+.beacon{animation:blink 2.4s ease-in-out infinite}
+.birds{animation:flap 3s ease-in-out infinite alternate}
+@supports(animation-timeline:view()){
+.progress{animation:progress linear both;animation-timeline:scroll()}
+.jobs::after{animation:grow linear both;animation-timeline:view();animation-range:entry 20% exit 0%}
+.community li,.offers>div{animation:pop ease-out both;animation-timeline:view();animation-range:entry 0% entry 90%}
+}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}#motion{display:none}}
