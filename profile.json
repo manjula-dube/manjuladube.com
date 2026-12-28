@@ -249,5 +249,22 @@
   "photo": {
     "src": "images/portrait.jpg",
     "alt": "Portrait of Manjula Dube smiling, wearing a dark olive blazer over a white top"
+  },
+  "mascot": {
+    "name": "Bhalu",
+    "lines": [
+      "Hi, I'm Bhalu! That's Hindi for bear.",
+      "The bear is Berlin's symbol. My marigold garland is from Mumbai.",
+      "Click the skyline to hear the train.",
+      "Want a workshop for your team? Book time with Manjula."
+    ],
+    "sections": {
+      "about": "Meet Manjula!",
+      "teams": "Happy teams start with empathy.",
+      "community": "So many communities! Click the cards.",
+      "talks": "Grab some popcorn. These talks have videos.",
+      "experience": "From Mumbai to Berlin, one job at a time.",
+      "contact": "Say hello! Manjula would love to hear from you."
+    }
   }
 }

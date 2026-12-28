@@ -41,7 +41,7 @@ ${read('styles.css')}</style>
 <div class="progress" aria-hidden="true"></div>
 <header>
 <div class="wrap">
-<nav aria-label="Main"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="motion" type="button">Pause motion</button></nav>
+<nav aria-label="Main"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="motion" type="button">Pause motion</button><button id="sound" type="button">Mute sounds</button></nav>
 <div class="hero">
 <div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.headline)}</p></div>
 <div><p>${esc(p.intro)}</p><div class="links">${p.links.map(link).join('')}</div></div>
@@ -70,18 +70,10 @@ ${jobs}
 </div></div></section>
 </main>
 <footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div></div></footer>
+<div class="pet"><p id="bubble" role="status" hidden></p>
+<button id="mascot" type="button" aria-label="Talk to ${esc(p.mascot.name)} the bear" data-lines="${esc(JSON.stringify(p.mascot.lines))}" data-sections="${esc(JSON.stringify(p.mascot.sections))}">${read('mascot.svg')}</button></div>
 <script>
-{
-  const root = document.documentElement, btn = document.getElementById('motion');
-  const set = still => { root.classList.toggle('still', still); btn.textContent = still ? 'Play motion' : 'Pause motion'; };
-  try { set(localStorage.getItem('still') === '1'); } catch {}
-  btn.addEventListener('click', () => {
-    const still = !root.classList.contains('still');
-    set(still);
-    try { localStorage.setItem('still', still ? '1' : '0'); } catch {}
-  });
-}
-</script>
+${read('site.js')}</script>
 </body>
 </html>
 `;
