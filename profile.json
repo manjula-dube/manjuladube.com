@@ -123,8 +123,8 @@
   "experience": [
     {
       "company": "Geekabyte",
-      "role": "Lead Delivery Manager",
-      "start": "2025-08",
+      "role": "Technical Lead Consultant and AI Innovation",
+      "start": "2024-10",
       "end": null,
       "place": "Berlin, Germany",
       "points": [
@@ -144,7 +144,7 @@
       "company": "Vanguard UK & Europe",
       "role": "IT Delivery Lead",
       "start": "2022-01",
-      "end": "2024-11",
+      "end": "2024-02",
       "place": "Berlin, Germany",
       "points": [
         "Joined as one of the first senior engineers in Berlin and was promoted to Delivery Manager within two years.",
@@ -166,7 +166,7 @@
     {
       "company": "N26",
       "role": "Senior Web Engineer",
-      "start": "2018-05",
+      "start": "2019-01",
       "end": "2020-11",
       "place": "Berlin, Germany",
       "points": [
@@ -177,10 +177,21 @@
       ]
     },
     {
+      "company": "Marley Spoon",
+      "role": "Frontend Developer",
+      "start": "2018-05",
+      "end": "2018-12",
+      "place": "Berlin, Germany",
+      "points": [
+        "Played a key role in migrating the product from Backbone to React.",
+        "Improved web performance and Lighthouse scores."
+      ]
+    },
+    {
       "company": "BookMyShow",
       "role": "Senior Frontend Developer",
-      "start": "2016-09",
-      "end": "2018-09",
+      "start": "2016-10",
+      "end": "2018-04",
       "place": "Mumbai, India",
       "points": [
         "Helped rebuild the mobile website of India's largest online ticketing portal, from PHP to a React progressive web app.",
@@ -190,8 +201,8 @@
     {
       "company": "CredR",
       "role": "Software Engineer",
-      "start": "2015-01",
-      "end": "2016-09",
+      "start": "2015-07",
+      "end": "2016-05",
       "place": "Mumbai, India",
       "points": [
         "Rebuilt the website in Backbone.js and raised its PageSpeed score to 86, built admin dashboards and mentored juniors."
