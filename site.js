@@ -7,10 +7,11 @@
 
   // Buttons for motion and sound. Each choice is remembered in the visitor's browser.
   let still = load('still'), muted = load('muted');
+  const label = (id, icon, words) => { $(id).children[0].textContent = icon; $(id).children[1].textContent = words; };
   const show = () => {
     root.classList.toggle('still', still);
-    $('motion').textContent = still ? 'Play motion' : 'Pause motion';
-    $('sound').textContent = muted ? 'Turn sounds on' : 'Mute sounds';
+    label('motion', still ? '►' : '❚❚', still ? 'Play motion' : 'Pause motion');
+    label('sound', muted ? '✕' : '♫', muted ? 'Turn sounds on' : 'Mute sounds');
   };
   show();
 
