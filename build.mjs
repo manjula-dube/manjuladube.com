@@ -41,10 +41,9 @@ ${read('styles.css')}</style>
 <div class="progress" aria-hidden="true"></div>
 <header>
 <div class="wrap">
-<nav aria-label="Main"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="motion" type="button">Pause motion</button><button id="sound" type="button">Mute sounds</button></nav>
+<nav aria-label="Main"><div class="menu"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><button id="motion" type="button"><i aria-hidden="true">❚❚</i><b>Pause motion</b></button><button id="sound" type="button"><i aria-hidden="true">♫</i><b>Mute sounds</b></button></nav>
 <div class="hero">
-<div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.headline)}</p></div>
-<div><p>${esc(p.intro)}</p><div class="links">${p.links.map(link).join('')}</div></div>
+<div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.headline)}</p><p>${esc(p.intro)}</p><div class="links">${p.links.map(link).join('')}</div></div>
 </div>
 </div>
 <div class="scene"><div class="view"><img src="${esc(p.banner.src)}" srcset="${esc(p.banner.small)} 1200w, ${esc(p.banner.src)} 2356w" sizes="100vw" width="2356" height="1170" alt="${esc(p.banner.alt)}" fetchpriority="high">
