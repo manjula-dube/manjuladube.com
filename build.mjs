@@ -47,7 +47,8 @@ ${read('styles.css')}</style>
 <div><p>${esc(p.intro)}</p><div class="links">${p.links.map(link).join('')}</div></div>
 </div>
 </div>
-${read('scene.svg')}</header>
+<div class="scene"><img src="${esc(p.banner.src)}" srcset="${esc(p.banner.small)} 1200w, ${esc(p.banner.src)} 2356w" sizes="100vw" width="2356" height="1170" alt="${esc(p.banner.alt)}" fetchpriority="high">
+<svg class="birds" viewBox="0 0 200 60" aria-hidden="true"><path d="M20 30q9-10 16 0 8-10 16 0M80 14q8-8 13 0 7-8 13 0M120 40q7-8 12 0 6-8 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div></header>
 <main id="main">
 <section id="about"><div class="wrap about">${photo(p.photo, 'portrait')}<div><h2>About me</h2>${p.about.map(t => `<p>${esc(t)}</p>`).join('')}</div></div></section>
 <section id="teams"><div class="wrap"><h2>${esc(p.services.title)}</h2><div class="offers">
@@ -69,7 +70,7 @@ ${jobs}
 <div><h3>Languages</h3>${list(p.languages)}</div>
 </div></div></section>
 </main>
-<footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div></div></footer>
+<footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div><p class="credit">Banner made from ${link(p.banner.credits[0])} and ${link(p.banner.credits[1])}. The combined image is licensed under ${link(p.banner.credits[2])}.</p></div></footer>
 <div class="pet"><p id="bubble" role="status" hidden></p>
 <button id="mascot" type="button" aria-label="Talk to ${esc(p.mascot.name)} the bear" data-lines="${esc(JSON.stringify(p.mascot.lines))}" data-sections="${esc(JSON.stringify(p.mascot.sections))}">${read('mascot.svg')}</button></div>
 <script>
@@ -80,5 +81,6 @@ ${read('site.js')}</script>
 
 mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
 cpSync(new URL('images/', import.meta.url), new URL('dist/images/', import.meta.url), { recursive: true });
+cpSync(new URL('sw.js', import.meta.url), new URL('dist/sw.js', import.meta.url));
 writeFileSync(new URL('dist/index.html', import.meta.url), html);
 console.log('Built dist/index.html');

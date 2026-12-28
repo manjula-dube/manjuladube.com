@@ -36,7 +36,7 @@
   const scale = [392, 440, 523, 587, 659, 784];
   const click = () => { note(523, 0, .09); note(784, .07, .13); };
   const pluck = i => note(scale[i % scale.length], 0, .3, 'sine', .16);
-  const toot = () => [0, .22].forEach(at => { note(466, at, .18, 'square', .04); note(587, at, .18, 'square', .04); });
+  const toot = () => [[0, .35], [.45, .8]].forEach(([at, len]) => { note(147, at, len, 'sawtooth', .06); note(185, at, len, 'sawtooth', .05); });
   const chatter = text => {
     const n = Math.min(9, Math.ceil(text.length / 7));
     for (let i = 0; i < n; i++) note(210 + Math.random() * 130, i * .1, .09, 'sawtooth', .05, 1.25);
