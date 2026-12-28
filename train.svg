@@ -1,0 +1,14 @@
+<svg class="play" viewBox="0 0 2356 1170" aria-hidden="true">
+<defs><clipPath id="track"><path d="M868 700h471v300h-471zM1427 700h470v300h-470z"/></clipPath>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#f3b62c"/><stop offset=".62" stop-color="#d98d1b"/><stop offset="1" stop-color="#6d3517"/></linearGradient>
+<radialGradient id="shine"><stop stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffb84a" stop-opacity="0"/></radialGradient>
+<g id="carriage"><rect x="-45" y="-37" width="90" height="33" rx="5" fill="url(#paint)"/><path d="M-41-37h82" stroke="#ffd98a" stroke-width="2"/><path d="M-38-30h15v12h-15zM-6-30h12v12h-12zM23-30h15v12h-15z" fill="#fff3c4"/><path d="M-19-31h9v26h-9zM10-31h9v26h-9z" fill="#8a4a18"/><path d="M-17-29h5v11h-5zM12-29h5v11h-5z" fill="#ffe7a0"/><path d="M-36-3h20M16-3h20" stroke="#22131c" stroke-width="6" stroke-linecap="round"/></g></defs>
+<path id="rail" d="M380 820H870C930 820 960 830 1000 845S1080 884 1140 886H2360" fill="none"/>
+<path data-spot="sky" d="M0 0h2356v930H0z" fill="#0000"/>
+<path data-spot="gateway" d="M205 480h140l10-55h45v50h170v-60h65v55l140 45 95 80v230H205z" fill="#0000"/>
+<path data-spot="bridge" d="M1110 890h800v110h-800zM1335 560h95v330h-95z" fill="#0000"/>
+<path data-spot="tower" d="M1770 170h115v740h-115z" fill="#0000"/>
+<circle class="beacon" cx="1827" cy="498" r="95" fill="url(#shine)"/>
+<path data-spot="water" d="M0 985h2356v185H0z" fill="#0000"/>
+<g clip-path="url(#track)"><g class="train" data-spot="train"><use class="car" href="#carriage" transform="translate(1810 886)"/><use class="car" href="#carriage" transform="translate(1716 886)"/><use class="car" href="#carriage" transform="translate(1622 886)"/><use class="car" href="#carriage" transform="translate(1528 886)"/><circle class="lamp" r="26" cx="1857" cy="872" fill="url(#shine)"/></g></g>
+</svg>

@@ -35,9 +35,14 @@ nav a:hover{text-decoration:underline}
 .links a:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--heart)}
 .links a:active{transform:none;box-shadow:none}
 .scene{position:relative;height:clamp(230px,43vw,820px);margin-top:-4vw;overflow:clip;-webkit-mask:linear-gradient(#0000,#000 24%);mask:linear-gradient(#0000,#000 24%)}
-.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.view{--w:100vw;position:absolute;width:var(--w);aspect-ratio:2356/1170;left:calc((100% - var(--w))*.42);top:calc((100% - var(--w)*.4966)*.62)}
+.view img,.play{position:absolute;inset:0;display:block;width:100%;height:100%}
+.beacon{opacity:0;pointer-events:none}
+.trips{position:absolute;left:max(20px,50% - 540px);bottom:18px;display:flex;flex-wrap:wrap;gap:10px}
+.trips button{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#2b1758;color:#fff0d6;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.trips button:hover{background:#4a2c8c}
 header .wrap{position:relative;z-index:1}
-.scene .birds{position:absolute;left:56%;top:24%;width:clamp(60px,9vw,140px);color:#3a1a2c}
+.scene .birds{position:absolute;pointer-events:none;overflow:visible;left:56%;top:24%;width:clamp(60px,9vw,140px);color:#3a1a2c}
 section{padding-block:clamp(48px,7vw,88px)}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 56px}
 .about{align-items:center}.about h2{margin-bottom:20px}
@@ -63,6 +68,8 @@ section{padding-block:clamp(48px,7vw,88px)}
 .community li:hover{rotate:-1.5deg;scale:1.02}
 .community li:nth-child(even):hover{rotate:1.5deg}
 .community a{color:inherit}
+.community .more{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;font-weight:700}
+.community .more a{padding-block:6px}
 .community h3{font-size:28px;font-weight:800}
 .community .role{font-weight:700;margin-block:4px 8px}
 #teams{background:var(--band)}
@@ -100,7 +107,7 @@ footer a{color:inherit}
 .talk .mouth{visibility:visible}.talk .smile{visibility:hidden}
 .jobs>li,.community li,.photo,.scene{cursor:pointer}
 footer{padding-bottom:150px}
-@media(max-width:720px){.scene{height:62vw;margin-top:-2vw}.scene img{object-position:42% 100%}.hero,.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}#mascot{width:84px}#bubble{margin-bottom:46px}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
+@media(max-width:720px){.scene{height:78vw;margin-top:-2vw}.view{--w:157vw;left:-38vw;top:0}.trips{left:16px;right:104px;bottom:12px;gap:8px}.trips button{padding:0 14px}.trips span{display:none}.trips button:last-child::after{content:'\00a0→'}.trips button:first-child::before{content:'←\00a0'}.hero,.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}#mascot{width:84px}#bubble{margin-bottom:46px}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
 
 /* Motion. It only moves things, never hides them, and it stops for the pause button and for reduced-motion settings. */
 .eyes,.mouth,.wave-arm{transform-box:fill-box;transform-origin:center}
@@ -126,7 +133,7 @@ footer{padding-bottom:150px}
 .talk .mouth{animation:chat .2s infinite}
 .birds{animation:fly 26s linear infinite}
 .birds path{animation:flap 1.6s ease-in-out infinite alternate}
-.scene img{animation:zoom 24s ease-in-out infinite alternate;transform-origin:60% 100%}
+.view{animation:zoom 24s ease-in-out infinite alternate;transform-origin:60% 100%}
 
 @supports(animation-timeline:view()){
 .progress{animation:progress linear both;animation-timeline:scroll()}

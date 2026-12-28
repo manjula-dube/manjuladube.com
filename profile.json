@@ -67,28 +67,126 @@
     {
       "name": "Geekabyte",
       "role": "Co-Founder",
-      "text": "Runs web development workshops and organises conferences."
+      "text": "Runs web development workshops and organises conferences.",
+      "url": "https://geekabyte.tech",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://geekabyte.tech"
+        },
+        {
+          "label": "Events",
+          "url": "https://www.geekabyte.tech/events"
+        },
+        {
+          "label": "Blog",
+          "url": "https://medium.com/geekabyte"
+        }
+      ]
     },
     {
       "name": "Mumbai Women Coders",
       "role": "Founding member and organiser since 2017",
       "text": "A coding community and meetup in Maharashtra, India.",
-      "url": "https://www.meetup.com/mumbai-women-coders/"
+      "url": "https://www.women-coders.org",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.women-coders.org"
+        },
+        {
+          "label": "Meetup",
+          "url": "https://www.meetup.com/mumbai-women-coders/"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://www.linkedin.com/company/mumbai-women-coders/"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/mumbaiwomencoders/"
+        },
+        {
+          "label": "X",
+          "url": "https://x.com/WomenCoders01"
+        },
+        {
+          "label": "Article about Manjula",
+          "url": "https://www.thenewsminute.com/article/women-tech-how-mumbai-coder-bringing-more-women-india-s-tech-scene-78452"
+        }
+      ]
     },
     {
       "name": "React India",
       "role": "Organiser",
-      "text": "A conference organised through Geekabyte."
+      "text": "A conference organised through Geekabyte.",
+      "url": "https://www.reactindia.io",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.reactindia.io"
+        },
+        {
+          "label": "YouTube",
+          "url": "https://www.youtube.com/channel/UCaFbHCBkPvVv1bWs_jwYt3w"
+        },
+        {
+          "label": "LinkedIn",
+          "url": "https://in.linkedin.com/showcase/react-india-io"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/reactindia/"
+        },
+        {
+          "label": "X",
+          "url": "https://twitter.com/react_india"
+        },
+        {
+          "label": "Blog",
+          "url": "https://medium.com/react-india"
+        },
+        {
+          "label": "Interview with Manjula",
+          "url": "https://survivejs.com/blog/react-india-interview/"
+        }
+      ]
     },
     {
       "name": "JSConf India",
       "role": "Organiser",
-      "text": "A conference organised through Geekabyte."
+      "text": "A conference organised through Geekabyte.",
+      "url": "https://jsconf.in",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://jsconf.in"
+        },
+        {
+          "label": "Agenda",
+          "url": "https://jsconf.in/agenda"
+        },
+        {
+          "label": "2021 video",
+          "url": "https://www.youtube.com/watch?v=Off4L7NJgA0"
+        },
+        {
+          "label": "Blog",
+          "url": "https://medium.com/jsconf-india"
+        }
+      ]
     },
     {
       "name": "AIE India",
       "role": "Organiser",
-      "text": ""
+      "text": "",
+      "url": "https://www.ai.engineer/india",
+      "links": [
+        {
+          "label": "Website",
+          "url": "https://www.ai.engineer/india"
+        }
+      ]
     }
   ],
   "talks": {
@@ -270,11 +368,11 @@
     "alt": "Portrait of Manjula Dube smiling, wearing a dark olive blazer over a white top"
   },
   "mascot": {
-    "name": "Bhalu",
+    "name": "Mira",
     "lines": [
-      "Hi, I'm Bhalu! That's Hindi for bear.",
-      "The bear is Berlin's symbol. My marigold garland is from Mumbai.",
-      "Click the banner to hear the ferry horn.",
+      "Hi, I'm Mira! Welcome to Manjula's website.",
+      "The marigolds in my hair are from Mumbai. The train is from Berlin.",
+      "Try the banner. Tap the train, the water, the sky or a landmark.",
       "Want a workshop for your team? Book time with Manjula."
     ],
     "sections": {
@@ -284,6 +382,13 @@
       "talks": "Grab some popcorn. These talks have videos.",
       "experience": "From Mumbai to Berlin, one job at a time.",
       "contact": "Say hello! Manjula would love to hear from you."
+    },
+    "spots": {
+      "mumbai": "Next stop, Mumbai! The Gateway of India is right on the waterfront.",
+      "berlin": "Next stop, Berlin! Look for the television tower.",
+      "gateway": "That's the Gateway of India, in Mumbai.",
+      "tower": "That's Berlin's television tower. It's 368 metres tall.",
+      "bridge": "That's the Oberbaumbrücke in Berlin. Real underground trains cross it."
     }
   }
 }
