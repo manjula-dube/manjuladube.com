@@ -79,7 +79,6 @@ ${jobs}
 <div><h3>Education</h3><ul>${p.education.map(e => `<li>${esc(e.degree)}<br>${esc(e.school)}<br><span class="soft">${esc(e.years)}</span></li>`).join('')}</ul></div>
 <div><h3>Languages</h3>${list(p.languages)}</div>
 </div></div></section>
-<div class="onward"><a class="next" href="#teams"><svg viewBox="-47 -40 94 41" aria-hidden="true"><use href="#carriage"/></svg><span></span></a><button id="all" type="button"></button></div>
 </main>
 <footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div><p class="prefs"><button type="button" data-for="motion"></button><button type="button" data-for="sound"></button></p><p class="credit">Banner made from ${link(p.banner.credits[0])} and ${link(p.banner.credits[1])}. The combined image is licensed under ${link(p.banner.credits[2])}.</p></div></footer>
 <div class="pet"><p id="bubble" role="status" hidden></p>
