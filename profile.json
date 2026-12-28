@@ -103,10 +103,6 @@
       "url": "https://geekabyte.tech",
       "links": [
         {
-          "label": "Website",
-          "url": "https://geekabyte.tech"
-        },
-        {
           "label": "Events",
           "url": "https://www.geekabyte.tech/events"
         },
@@ -122,10 +118,6 @@
       "text": "A coding community and meetup in Maharashtra, India.",
       "url": "https://www.women-coders.org",
       "links": [
-        {
-          "label": "Website",
-          "url": "https://www.women-coders.org"
-        },
         {
           "label": "Meetup",
           "url": "https://www.meetup.com/mumbai-women-coders/"
@@ -154,10 +146,6 @@
       "text": "A conference organised through Geekabyte.",
       "url": "https://www.reactindia.io",
       "links": [
-        {
-          "label": "Website",
-          "url": "https://www.reactindia.io"
-        },
         {
           "label": "YouTube",
           "url": "https://www.youtube.com/channel/UCaFbHCBkPvVv1bWs_jwYt3w"
@@ -191,10 +179,6 @@
       "url": "https://jsconf.in",
       "links": [
         {
-          "label": "Website",
-          "url": "https://jsconf.in"
-        },
-        {
           "label": "Agenda",
           "url": "https://jsconf.in/agenda"
         },
@@ -212,13 +196,7 @@
       "name": "AIE India",
       "role": "Organiser",
       "text": "",
-      "url": "https://www.ai.engineer/india",
-      "links": [
-        {
-          "label": "Website",
-          "url": "https://www.ai.engineer/india"
-        }
-      ]
+      "url": "https://www.ai.engineer/india"
     }
   ],
   "talks": {
@@ -420,5 +398,9 @@
       "tower": "That's Berlin's television tower. It's 368 metres tall.",
       "bridge": "That's the Oberbaumbrücke in Berlin. Real underground trains cross it."
     }
+  },
+  "site": {
+    "url": "https://manjuladube.com/",
+    "title": "Manjula Dube, engineering leader and speaker"
   }
 }
