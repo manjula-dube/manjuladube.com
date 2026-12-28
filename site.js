@@ -59,17 +59,89 @@
     hop();
   };
 
+  // The banner. A train shuttles between the Gateway of India and Berlin, and each part of the photo answers a click.
+  const spots = JSON.parse(pet.dataset.spots), art = document.querySelector('.play'), rail = $('rail'), lamp = art.querySelector('.lamp');
+  const cars = [...art.querySelectorAll('.car')], end = rail.getTotalLength(), gap = 94;
+  const size = matchMedia('(max-width:720px)').matches ? 1.7 : 1.3, length = gap * size * (cars.length - 1);
+  const stops = { mumbai: 460, berlin: 1560 + length };
+  let head = 1000, way = 1, boost = 1, wait = 0, last = 0, seen = true;
+  const place = () => {
+    const at = s => rail.getPointAtLength(Math.max(0, Math.min(end, s)));
+    cars.forEach((car, i) => {
+      const s = head - i * gap * size, p = at(s), a = at(s - 30), b = at(s + 30);
+      car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 57.3).toFixed(1)}) scale(${size})`);
+    });
+    const front = at(way > 0 ? head + 46 * size : head - length - 46 * size);
+    lamp.setAttribute('cx', front.x);
+    lamp.setAttribute('cy', front.y - 14 * size);
+  };
+  const travel = to => {
+    way = to === 'berlin' ? 1 : -1;
+    boost = 2.6;
+    wait = 0;
+    // Without motion, the train is simply shown at that end of the line.
+    if (still || calm.matches) head = way > 0 ? 1480 : 500 + length;
+    place();
+  };
+  const run = now => {
+    const dt = Math.min(.05, (now - last) / 1000);
+    last = now;
+    if (seen && !still && !calm.matches) {
+      if (wait > 0) wait -= dt;
+      else {
+        head += way * 95 * boost * dt;
+        boost += (1 - boost) * dt * .25;
+        if (way > 0 ? head > stops.berlin : head < stops.mumbai) { way = -way; boost = 1; wait = 1.5; }
+        place();
+      }
+    }
+    requestAnimationFrame(run);
+  };
+  place();
+  requestAnimationFrame(run);
+  new IntersectionObserver(list => { seen = list.at(-1).isIntersecting; }).observe(art);
+
+  const moving = () => !still && !calm.matches;
+  const ripple = e => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(art.getScreenCTM().inverse());
+    for (let i = 0; i < 3; i++) {
+      const ring = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+      for (const [k, v] of Object.entries({ cx: p.x, cy: p.y, rx: 110, ry: 24, fill: 'none', stroke: '#ffe2b0', 'stroke-width': 4 })) ring.setAttribute(k, v);
+      ring.style.cssText = 'transform-box:fill-box;transform-origin:center;pointer-events:none';
+      art.append(ring);
+      ring.animate([{ transform: 'scale(.05)', opacity: .9 }, { transform: 'scale(1)', opacity: 0 }], { duration: 1500, delay: i * 260, easing: 'ease-out', fill: 'both' }).onfinish = () => ring.remove();
+    }
+  };
+  const play = e => {
+    const spot = e.target.closest('[data-spot]')?.dataset.spot;
+    if (spot === 'train') { toot(); boost = 3; hop(); }
+    else if (spot === 'water') { note(620, 0, .16, 'sine', .14, .4); note(900, .13, .12, 'sine', .08, .5); if (moving()) ripple(e); hop(); }
+    else if (spots[spot]) {
+      say(spots[spot]);
+      if (spot === 'tower') {
+        [0, .18, .36].forEach(t => note(1175, t, .1, 'sine', .08));
+        if (moving()) art.querySelector('.beacon').animate({ opacity: [0, 1, .2, 1, 0] }, 1800);
+      }
+      if (spot === 'gateway') [523, 659, 784].forEach((f, i) => note(f, i * .16, .7, 'sine', .1));
+    } else {
+      [0, .1, .24].forEach(t => note(1900, t, .08, 'sine', .06, 1.4));
+      if (moving()) document.querySelectorAll('.birds').forEach(b => b.animate({ translate: ['0 0', '12vw -9vw', '0 0'] }, { duration: 3200, easing: 'ease-in-out' }));
+      hop();
+    }
+  };
+
   document.addEventListener('click', e => {
     const button = e.target.closest('a,button');
     if (button?.id === 'motion') { still = !still; save('still', still); show(); click(); return; }
     if (button?.id === 'sound') { muted = !muted; save('muted', muted); show(); click(); hop(); return; }
     if (button === pet) return say(lines[next++ % lines.length]);
+    if (button?.dataset.trip) { travel(button.dataset.trip); say(spots[button.dataset.trip]); toot(); return; }
     if (button) {
       const line = sections[(button.getAttribute('href') || '').slice(1)];
       if (line) say(line); else { click(); hop(); }
       return;
     }
-    if (e.target.closest('.scene')) { toot(); hop(); return; }
+    if (e.target.closest('.scene')) { play(e); return; }
     const card = e.target.closest('.community li,.photo,.jobs>li,.offers>div');
     if (card) { pluck([...card.parentNode.children].indexOf(card)); hop(); }
   });
