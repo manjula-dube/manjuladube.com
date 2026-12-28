@@ -9,3 +9,5 @@ Everything the site says about you is in `profile.json`. Edit that file and comm
 After a LinkedIn change, update `profile.json` to match. LinkedIn does not offer automatic syncing for personal profiles.
 
 Photos are in `images/`. To swap one, replace the file or change its `src` and `alt` in `profile.json`.
+
+The mascot is Bhalu the bear. Change what the bear says under `mascot` in `profile.json`; the click sounds are in `site.js`.

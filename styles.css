@@ -23,7 +23,7 @@ h3{font-size:21px;line-height:1.25}
 .skip:focus{left:12px;top:12px;background:#fff;color:#271030;padding:10px;z-index:2}
 header{background:linear-gradient(var(--sky) 35%,var(--glow) 92%);overflow:clip;color:var(--on)}
 header a{color:inherit}
-nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:12px}
+nav{align-items:center;display:flex;flex-wrap:wrap;gap:0 24px;padding-block:12px}
 nav a{padding-block:10px;font-weight:600;text-decoration:none}
 nav a:hover{text-decoration:underline}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:end;padding-block:clamp(24px,5vw,56px) 24px}
@@ -86,11 +86,24 @@ section{padding-block:clamp(48px,7vw,88px)}
 .facts li+li{margin-top:6px}
 footer{background:var(--marigold);color:var(--night);--on:var(--night);--sky:var(--marigold);padding-block:clamp(40px,6vw,72px)}
 footer a{color:inherit}
-#motion{margin-left:auto;min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-@media(max-width:720px){.scene{height:auto;margin-top:16px}.hero,.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
+#motion{margin-left:auto}
+#motion,#sound{min-height:44px;padding:0 16px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.pet{position:fixed;z-index:4;right:max(12px,env(safe-area-inset-right));bottom:0;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.pet>*{pointer-events:auto}
+#bubble{max-width:min(250px,56vw);margin-bottom:64px;padding:12px 16px;background:#fffaea;color:var(--night);border:3px solid var(--night);border-radius:20px 20px 4px 20px;font-size:16px;font-weight:600;line-height:1.35}
+#mascot{width:116px;padding:0;border:0;background:none;cursor:pointer;border-radius:50% 50% 0 0}
+#mascot:focus-visible{outline:4px solid var(--heart)}
+#mascot svg{display:block;width:100%;overflow:visible}
+.mouth{visibility:hidden}
+.talk .mouth{visibility:visible}.talk .smile{visibility:hidden}
+.jobs>li,.community li,.photo,.scene{cursor:pointer}
+footer{padding-bottom:150px}
+@media(max-width:720px){.scene{height:auto;margin-top:16px}.hero,.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#motion{margin-left:0}#mascot{width:84px}#bubble{margin-bottom:46px}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
 
 /* Motion. It only moves things, never hides them, and it stops for the pause button and for reduced-motion settings. */
 .train{transform:translateX(470px)}
+.eyes,.mouth,.wave-arm{transform-box:fill-box;transform-origin:center}
+.wave-arm{transform-origin:10% 90%}
 .glint{transform-box:fill-box;transform-origin:center}
 @keyframes rise{from{transform:translateY(150px)}}
 @keyframes up{from{transform:translateY(28px)}}
@@ -100,6 +113,11 @@ footer a{color:inherit}
 @keyframes shimmer{to{transform:scaleX(.55)}}
 @keyframes wave{to{transform:translateX(-120px)}}
 @keyframes progress{to{transform:scaleX(1)}}
+@keyframes hop{30%{transform:translateY(-26px) rotate(-5deg)}55%{transform:none}75%{transform:translateY(-9px) rotate(4deg)}}
+@keyframes lids{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes hello{0%,80%,100%{transform:none}84%,92%{transform:rotate(24deg)}88%,96%{transform:rotate(-8deg)}}
+@keyframes chat{50%{transform:scaleY(.35)}}
+@keyframes breathe{to{transform:translateY(3px)}}
 @keyframes blink{50%{opacity:.15}}
 @keyframes flap{to{transform:translateY(-12px)}}
 @keyframes grow{from{transform:scaleY(0)}}
@@ -114,6 +132,12 @@ footer a{color:inherit}
 .glint:nth-of-type(even){animation-delay:-1.2s}
 .wave{animation:wave 7s linear infinite}
 .wave.back{animation-duration:11s;animation-direction:reverse}
+.hop svg{animation:hop .6s ease-out}
+#mascot{animation:breathe 1.9s ease-in-out infinite alternate}
+.eyes{animation:lids 4.5s infinite}
+.wave-arm{animation:hello 7s ease-in-out infinite}
+.talk .wave-arm{animation-duration:1.4s}
+.talk .mouth{animation:chat .2s infinite}
 .beacon{animation:blink 2.4s ease-in-out infinite}
 .birds{animation:flap 3s ease-in-out infinite alternate}
 @supports(animation-timeline:view()){
