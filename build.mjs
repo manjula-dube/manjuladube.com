@@ -38,18 +38,17 @@ ${read('styles.css')}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="progress" aria-hidden="true"></div>
+<nav class="line" aria-label="Main"><div class="rails"><svg class="tram" viewBox="-47 -40 94 41" aria-hidden="true"><use href="#carriage"/></svg><ol>${p.stops.map(s => `<li><a href="#${esc(s.id)}">${esc(s.label)}</a></li>`).join('')}</ol></div></nav>
 <header>
 <div class="wrap">
-<nav aria-label="Main"><div class="menu"><a href="#about">About</a><a href="#teams">For teams</a><a href="#community">Community</a><a href="#talks">Talks</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div><button id="motion" type="button"><i aria-hidden="true">❚❚</i><b>Pause motion</b></button><button id="sound" type="button"><i aria-hidden="true">♫</i><b>Mute sounds</b></button></nav>
 <div class="hero">
 <div><h1>${esc(p.name)}</h1><p class="lead">${esc(p.headline)}</p><p>${esc(p.intro)}</p><div class="links">${p.links.map(link).join('')}</div></div>
 </div>
 </div>
 <div class="scene"><div class="view"><img src="${esc(p.banner.src)}" srcset="${esc(p.banner.small)} 1200w, ${esc(p.banner.src)} 2356w" sizes="100vw" width="2356" height="1170" alt="${esc(p.banner.alt)}" fetchpriority="high">
-<svg class="birds" viewBox="0 0 200 60" aria-hidden="true"><path d="M20 30q9-10 16 0 8-10 16 0M80 14q8-8 13 0 7-8 13 0M120 40q7-8 12 0 6-8 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>${read('train.svg')}</div>
-<div class="trips"><button type="button" data-trip="mumbai" aria-label="Train to Mumbai"><span>Train to </span>Mumbai</button><button type="button" data-trip="berlin" aria-label="Train to Berlin"><span>Train to </span>Berlin</button></div></div></header>
-<main id="main">
+<svg class="birds" viewBox="0 0 200 60" aria-hidden="true"><path d="M20 30q9-10 16 0 8-10 16 0M80 14q8-8 13 0 7-8 13 0M120 40q7-8 12 0 6-8 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>${read('train.svg')}<a class="sign" href="#${esc(p.stops[0].id)}" tabindex="-1" aria-hidden="true"><b>${esc(p.stops[0].label)}</b><span>${esc(p.stops[0].teaser)}</span></a></div>
+<div class="tools"><button id="motion" type="button"><i aria-hidden="true">❚❚</i><b>Pause motion</b></button><button id="sound" type="button"><i aria-hidden="true">♫</i><b>Mute sounds</b></button></div></div></header>
+<main id="main" data-stops="${esc(JSON.stringify(p.stops))}">
 <section id="about"><div class="wrap about">${photo(p.photo, 'portrait')}<div><h2>About me</h2>${p.about.map(t => `<p>${esc(t)}</p>`).join('')}</div></div></section>
 <section id="teams"><div class="wrap"><h2>${esc(p.services.title)}</h2><div class="offers">
 ${p.services.items.map(s => `<div>${photo(s.photo, 'wide')}<h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></div>`).join('\n')}
@@ -63,12 +62,13 @@ ${p.talks.items.map(t => `<li>${t.url ? link({ label: t.name, url: t.url }) : `<
 <section id="experience"><div class="wrap"><h2>Experience</h2><ol class="jobs">
 ${jobs}
 </ol></div></section>
-<section><div class="wrap"><div class="facts">
+<section data-stop="experience"><div class="wrap"><div class="facts">
 <div><h3>Skills</h3>${list(p.skills)}</div>
 <div><h3>Certifications</h3>${list(p.certifications)}</div>
 <div><h3>Education</h3><ul>${p.education.map(e => `<li>${esc(e.degree)}<br>${esc(e.school)}<br><span class="soft">${esc(e.years)}</span></li>`).join('')}</ul></div>
 <div><h3>Languages</h3>${list(p.languages)}</div>
 </div></div></section>
+<div class="onward"><a class="next" href="#teams"><svg viewBox="-47 -40 94 41" aria-hidden="true"><use href="#carriage"/></svg><span></span></a><button id="all" type="button"></button></div>
 </main>
 <footer id="contact"><div class="wrap"><h2>Let's talk</h2><p style="margin-top:12px">Based in ${esc(p.location)}.</p><div class="links">${p.links.map(link).join('')}</div><p class="credit">Banner made from ${link(p.banner.credits[0])} and ${link(p.banner.credits[1])}. The combined image is licensed under ${link(p.banner.credits[2])}.</p></div></footer>
 <div class="pet"><p id="bubble" role="status" hidden></p>
