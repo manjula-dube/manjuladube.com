@@ -65,8 +65,10 @@
   const main = $('main'), stops = JSON.parse(main.dataset.stops), nav = document.querySelector('.line');
   const sectionsAt = stops.map(s => [...main.querySelectorAll(`#${s.id},[data-stop="${s.id}"]`)]);
   const spots = JSON.parse(pet.dataset.spots), art = document.querySelector('.play'), sign = document.querySelector('.sign');
-  const rail = $('rail'), lamp = art.querySelector('.lamp'), cars = [...art.querySelectorAll('.car')], end = rail.getTotalLength();
-  const size = matchMedia('(max-width:720px)').matches ? 1.7 : 1.3, gap = 94 * size, length = gap * (cars.length - 1);
+  const rail = $('rail'), lamps = art.querySelectorAll('.lamp'), tails = art.querySelectorAll('.tail'), end = rail.getTotalLength();
+  // The same train is drawn twice: as a Mumbai local west of the bridge tower and as a Berlin U-Bahn east of it.
+  const trains = [...art.querySelectorAll('.train > g')].map(g => [...g.querySelectorAll('.car')]);
+  const size = matchMedia('(max-width:720px)').matches ? 1.7 : 1.3, gap = 130 * size, length = gap * (trains[0].length - 1);
   const at = s => rail.getPointAtLength(Math.max(0, Math.min(end, s)));
   // How far along the rail the front carriage is when the train waits at each stop.
   const halts = stops.map((_, i) => {
@@ -77,15 +79,14 @@
   });
   let halt = 0, head = halts[0], way = 1, trip = null, rest = 4, last = 0, seen = true;
   const place = () => {
-    cars.forEach((car, i) => {
-      const s = head - i * gap, p = at(s), a = at(s - 30), b = at(s + 30);
-      car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 57.3).toFixed(1)}) scale(${size})`);
+    trains[0].forEach((_, i) => {
+      const s = head - i * gap, a = at(s - 44 * size), b = at(s + 44 * size);
+      for (const cars of trains) cars[i].setAttribute('transform', `translate(${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2).toFixed(1)}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 57.3).toFixed(1)}) scale(${size})`);
     });
-    const front = at(way > 0 ? head + 46 * size : head - length - 46 * size), middle = at(head - length / 2);
-    lamp.setAttribute('cx', front.x);
-    lamp.setAttribute('cy', front.y - 14 * size);
+    const ends = [at(head + 63 * size), at(head - length - 63 * size)], [front, back] = way > 0 ? ends : ends.reverse(), middle = at(head - length / 2);
+    for (const [lights, p] of [[lamps, front], [tails, back]]) for (const c of lights) { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y - 14 * size); }
     sign.style.left = `${middle.x / 23.56}%`;
-    sign.style.top = `${(middle.y - 37 * size) / 11.7}%`;
+    sign.style.top = `${(middle.y - 50 * size) / 11.7}%`;
   };
   const board = () => {
     sign.href = `#${stops[halt].id}`;
@@ -132,6 +133,7 @@
   let open = 0;
   const mark = i => {
     nav.style.setProperty('--i', i);
+    nav.classList.toggle('berlin', i >= stops.length / 2);
     nav.querySelectorAll('a').forEach((a, n) => n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     const a = nav.querySelectorAll('a')[i];
     nav.scrollTo({ left: a.parentNode.offsetLeft + a.offsetWidth / 2 - nav.clientWidth / 2 });

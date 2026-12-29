@@ -49,7 +49,7 @@ ${read('styles.css')}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="line" aria-label="Main"><div class="rails"><svg class="tram" viewBox="-47 -40 94 41" aria-hidden="true"><use href="#carriage"/></svg><ol>${p.stops.map(s => `<li><a href="#${esc(s.id)}">${esc(s.label)}</a></li>`).join('')}</ol></div></nav>
+<nav class="line" aria-label="Main"><div class="rails"><svg class="tram" viewBox="-66 -40 133 41" aria-hidden="true"><use href="#mumbai-cab"/><use href="#berlin-cab"/></svg><ol>${p.stops.map(s => `<li><a href="#${esc(s.id)}">${esc(s.label)}</a></li>`).join('')}</ol></div></nav>
 <header>
 <div class="wrap">
 <div class="hero">
