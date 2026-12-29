@@ -67,7 +67,8 @@ header .wrap :is(a,button,h1,p){pointer-events:auto}
 .line a:hover::before{scale:1.4}.line a:hover{text-decoration:underline}
 .line a[aria-current]{color:#ffd34d;font-weight:800}
 .line a:focus-visible{outline-offset:-4px}
-.tram{position:absolute;z-index:1;top:3px;left:calc((var(--i,0) + .5)*100%/6);width:52px;translate:-50% 0;pointer-events:none;transition:left .9s cubic-bezier(.5,0,.2,1)}
+.tram{position:absolute;z-index:1;top:2px;left:calc((var(--i,0) + .5)*100%/6);width:66px;translate:-50% 0;pointer-events:none;transition:left .9s cubic-bezier(.5,0,.2,1)}
+.tram use:last-child,.berlin .tram use:first-child{display:none}.berlin .tram use:last-child{display:inline}
 
 /* With scripts on, each stop opens its own section. */
 main{overflow-x:clip}
