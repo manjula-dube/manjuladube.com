@@ -64,7 +64,7 @@
   const moving = () => !still && !calm.matches;
   const main = $('main'), stops = JSON.parse(main.dataset.stops), nav = document.querySelector('.line');
   const sectionsAt = stops.map(s => [...main.querySelectorAll(`#${s.id},[data-stop="${s.id}"]`)]);
-  const spots = JSON.parse(pet.dataset.spots), art = document.querySelector('.play'), sign = document.querySelector('.sign');
+  const spots = JSON.parse(pet.dataset.spots), art = document.querySelector('.play');
   const rail = $('rail'), lamps = art.querySelectorAll('.lamp'), tails = art.querySelectorAll('.tail'), end = rail.getTotalLength();
   // The same train is drawn twice: as a Mumbai local west of the bridge tower and as a Berlin U-Bahn east of it.
   const trains = [...art.querySelectorAll('.train > g')].map(g => [...g.querySelectorAll('.car')]);
@@ -83,36 +83,27 @@
       const s = head - i * gap, a = at(s - 44 * size), b = at(s + 44 * size);
       for (const cars of trains) cars[i].setAttribute('transform', `translate(${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2).toFixed(1)}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 57.3).toFixed(1)}) scale(${size})`);
     });
-    const ends = [at(head + 63 * size), at(head - length - 63 * size)], [front, back] = way > 0 ? ends : ends.reverse(), middle = at(head - length / 2);
+    const ends = [at(head + 63 * size), at(head - length - 63 * size)], [front, back] = way > 0 ? ends : ends.reverse();
     for (const [lights, p] of [[lamps, front], [tails, back]]) for (const c of lights) { c.setAttribute('cx', p.x); c.setAttribute('cy', p.y - 14 * size); }
-    sign.style.left = `${middle.x / 23.56}%`;
-    sign.style.top = `${(middle.y - 50 * size) / 11.7}%`;
-  };
-  const board = () => {
-    sign.href = `#${stops[halt].id}`;
-    sign.children[0].textContent = stops[halt].label;
-    sign.children[1].textContent = stops[halt].teaser;
-    sign.classList.remove('away');
   };
   // Rides to a stop, then calls done. Without motion, the train is simply there.
   const ride = (to, seconds, done) => {
     way = to === halt ? way : Math.sign(to - halt);
     halt = to;
-    if (!moving() || !seen) { trip = null; head = halts[to]; place(); board(); done?.(); return; }
-    if (Math.abs(head - halts[to]) > 2) sign.classList.add('away');
+    if (!moving() || !seen) { trip = null; head = halts[to]; place(); done?.(); return; }
     trip = { from: head, to: halts[to], time: 0, seconds, done };
   };
   const run = now => {
     const dt = Math.min(.05, (now - last) / 1000);
     last = now;
-    if (trip && (!moving() || !seen)) { const { to, done } = trip; trip = null; head = to; place(); board(); done?.(); }
+    if (trip && (!moving() || !seen)) { const { to, done } = trip; trip = null; head = to; place(); done?.(); }
     if (trip) {
       trip.time = Math.min(1, trip.time + dt / trip.seconds);
       const t = trip.time;
       head = trip.from + (trip.to - trip.from) * t * t * (3 - 2 * t);
       place();
-      if (t === 1) { const { done } = trip; trip = null; rest = 3.2; board(); done?.(); }
-    } else if (seen && moving() && !document.hidden && !sign.matches(':hover') && (rest -= dt) <= 0) {
+      if (t === 1) { const { done } = trip; trip = null; rest = 3.2; done?.(); }
+    } else if (seen && moving() && !document.hidden && (rest -= dt) <= 0) {
       if (halt + way < 0 || halt + way >= stops.length) way = -way;
       ride(halt + way, 2.2);
     }
