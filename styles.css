@@ -44,13 +44,6 @@ header a{color:inherit}
 header .wrap{position:relative;z-index:1;pointer-events:none}
 header .wrap :is(a,button,h1,p){pointer-events:auto}
 .scene .birds{position:absolute;pointer-events:none;overflow:visible;left:50%;top:38%;width:clamp(60px,9vw,140px);color:#3a1a2c}
-/* The sign above the train names the stop it is waiting at. */
-.sign{position:absolute;translate:-50% calc(-100% - 14px);width:max-content;max-width:210px;padding:8px 14px 9px;border-radius:12px;background:#1d3f9e;color:#fff!important;text-decoration:none;line-height:1.25;text-align:center;box-shadow:0 0 0 2px #fff,0 10px 24px #0006;transition:scale .25s,opacity .25s;transform-origin:50% 100%}
-.sign b{display:block;font-size:18px}.sign span{display:block;font-size:14px}
-@media(max-height:620px){.sign span{display:none}}
-.sign::after{content:"";position:absolute;left:50%;top:100%;width:3px;height:14px;background:#fff}
-.sign.away{scale:.6;opacity:0;pointer-events:none}
-.sign:hover{background:#2b56c9}
 .tools{position:absolute;left:calc(max(0px,50% - 590px) + max(20px,4vw));bottom:14px;display:flex;gap:10px}
 .tools button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#2b1758;color:#fff0d6;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 .tools button:hover{background:#4a2c8c}.tools i{font-style:normal;line-height:1}.tools b{font-weight:inherit}
@@ -141,7 +134,7 @@ footer a{color:inherit}
 footer{padding-bottom:120px}
 .pet{transition:translate .3s,visibility .3s}
 @media(max-width:1300px){.reading .pet{translate:0 110%;visibility:hidden}}
-@media(max-width:720px){.line a{font-size:12px}.rails{min-width:372px}.portrait{width:210px}.talks>div:first-child{order:1}.sign{max-width:160px;padding:6px 11px 7px}.sign b{font-size:16px}.sign span{font-size:12.5px}.tools button{width:44px;padding:0}.tools b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{--h:min(100svh - 64px,78vw + 440px)}.view{--w:157vw;left:-38vw;bottom:0}.hero{padding-bottom:130px}.hero .links{gap:8px}.hero .links a{padding:0 13px;font-size:15px;min-height:44px}.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#mascot{width:84px}#bubble{margin-bottom:46px}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
+@media(max-width:720px){.line a{font-size:12px}.rails{min-width:372px}.portrait{width:210px}.talks>div:first-child{order:1}.tools button{width:44px;padding:0}.tools b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}header{--h:min(100svh - 64px,78vw + 440px)}.view{--w:157vw;left:-38vw;bottom:0}.hero{padding-bottom:130px}.hero .links{gap:8px}.hero .links a{padding:0 13px;font-size:15px;min-height:44px}.about,.talks,.jobs>li{grid-template-columns:minmax(0,1fr)}.community li:nth-child(n){grid-column:1/-1;min-height:0}#mascot{width:84px}#bubble{margin-bottom:46px}.stage{aspect-ratio:16/10}.stage img{object-position:50% 50%}}
 @media(max-width:380px){.hero .links a{padding:0 10px;font-size:14px}}
 /* Phones held sideways: text on the left, photo on the right. */
 @media(max-height:520px) and (min-width:560px){.tools{left:46vw;bottom:8px}header{--h:calc(100svh - 64px)}.view{--w:62vw;left:38vw;bottom:0}.view img{-webkit-mask:linear-gradient(90deg,#0000,#000 22%),linear-gradient(#0000,#000 14%);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 22%),linear-gradient(#0000,#000 14%);mask-composite:intersect}.hero{max-width:38vw;padding-bottom:12px}.hero .links{gap:8px}.hero .links a{padding:0 13px;font-size:15px;min-height:44px}}

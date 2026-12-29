@@ -66,33 +66,27 @@
   "stops": [
     {
       "id": "about",
-      "label": "About",
-      "teaser": "Meet Manjula"
+      "label": "About"
     },
     {
       "id": "teams",
-      "label": "For teams",
-      "teaser": "Workshops for engineering teams"
+      "label": "For teams"
     },
     {
       "id": "community",
-      "label": "Community",
-      "teaser": "Meetups and conferences"
+      "label": "Community"
     },
     {
       "id": "talks",
-      "label": "Talks",
-      "teaser": "React, accessibility and empathy"
+      "label": "Talks"
     },
     {
       "id": "experience",
-      "label": "Experience",
-      "teaser": "From Mumbai to Berlin"
+      "label": "Experience"
     },
     {
       "id": "contact",
-      "label": "Contact",
-      "teaser": "Book time with Manjula"
+      "label": "Contact"
     }
   ],
   "community": [

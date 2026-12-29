@@ -57,7 +57,7 @@ ${read('styles.css')}</style>
 </div>
 </div>
 <div class="scene"><div class="view"><img src="${esc(p.banner.src)}" srcset="${esc(p.banner.small)} 1200w, ${esc(p.banner.src)} 2356w" sizes="100vw" width="2356" height="1170" alt="${esc(p.banner.alt)}" fetchpriority="high">
-<svg class="birds" viewBox="0 0 200 60" aria-hidden="true"><path d="M20 30q9-10 16 0 8-10 16 0M80 14q8-8 13 0 7-8 13 0M120 40q7-8 12 0 6-8 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>${read('train.svg')}<a class="sign" href="#${esc(p.stops[0].id)}" tabindex="-1" aria-hidden="true"><b>${esc(p.stops[0].label)}</b><span>${esc(p.stops[0].teaser)}</span></a></div>
+<svg class="birds" viewBox="0 0 200 60" aria-hidden="true"><path d="M20 30q9-10 16 0 8-10 16 0M80 14q8-8 13 0 7-8 13 0M120 40q7-8 12 0 6-8 12 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>${read('train.svg')}</div>
 <div class="tools"><button id="motion" type="button"><i aria-hidden="true">❚❚</i><b>Pause motion</b></button><button id="sound" type="button"><i aria-hidden="true">♫</i><b>Mute sounds</b></button></div></div></header>
 <main id="main" data-stops="${esc(JSON.stringify(p.stops))}">
 <section id="about"><div class="wrap about">${photo(p.photo, 'portrait')}<div><h2>About me</h2>${p.about.map(t => `<p>${esc(t)}</p>`).join('')}</div></div></section>
